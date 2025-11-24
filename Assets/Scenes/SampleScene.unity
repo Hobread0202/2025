@@ -280,7 +280,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2104939823013857452, guid: e06b89650b9a4f349a14d6a2993e538f, type: 3}
   m_PrefabInstance: {fileID: 1871097172}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1265922031}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 33811de08eaade94abeb43ff710b840f, type: 3}
@@ -706,6 +706,23 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1265922031 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 771861225895215081, guid: e06b89650b9a4f349a14d6a2993e538f, type: 3}
+  m_PrefabInstance: {fileID: 1871097172}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1265922037
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1265922031}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45702bc716f3bf5439d9ad0e44247bda, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerStats
 --- !u!1 &1481275202
 GameObject:
   m_ObjectHideFlags: 0
@@ -966,6 +983,9 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 771861225895215081, guid: e06b89650b9a4f349a14d6a2993e538f, type: 3}
+      insertIndex: 3
+      addedObject: {fileID: 1265922037}
     - targetCorrespondingSourceObject: {fileID: 1907993308224963228, guid: e06b89650b9a4f349a14d6a2993e538f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 539473013}

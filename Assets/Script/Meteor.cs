@@ -4,9 +4,8 @@ using UnityEngine;
 public class Meteor : MonoBehaviour
 {
     [SerializeField] private float _speed;    
-    private float _dropProbability = 0.05f;  //드랍확률 10프로
-    private Vector2 _position;
-
+    private float _dropProbability = 0.05f;  //드랍확률 10프로   
+    
     private void Update()
     {       
         //아래방향으로 이동
@@ -27,6 +26,12 @@ public class Meteor : MonoBehaviour
         if (collision.CompareTag("Bullet"))
         {
             DropItem();
+            ObjectPoolManager.Instance.ReturnToPool(gameObject);
+        }
+
+        if (collision.CompareTag("Player"))
+        {
+            collision.GetComponent<PlayerStats>().TakeDamage(10);
             ObjectPoolManager.Instance.ReturnToPool(gameObject);
         }
     }
