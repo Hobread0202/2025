@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class MeteorSpawner : MonoBehaviour
 {
-    [SerializeField] private float _spawnTime = 2f; //스폰주기
+    [SerializeField] private float _spawnTime = 2.0f; //스폰주기
 
     private float _timer;   //타이머
     private Collider2D _spawnArea;  //스폰범위 콜라이더
@@ -10,6 +10,10 @@ public class MeteorSpawner : MonoBehaviour
     private void Awake()
     {
         _spawnArea = GetComponent<Collider2D>();
+    }
+    private void OnEnable()
+    {
+        GameManager.instance.OnTimeEvent += MinusTime;
     }
 
     private void Update()
@@ -21,6 +25,10 @@ public class MeteorSpawner : MonoBehaviour
             _timer = 0f;
         }
     }
+    private void OnDisable()
+    {
+        GameManager.instance.OnTimeEvent -= MinusTime;
+    }
     
     private void SpawnMeteor()  //랜덤 생성 함수
     {
@@ -31,9 +39,15 @@ public class MeteorSpawner : MonoBehaviour
         );
 
         //풀에서 오브젝트 가져오기
-        GameObject meteor = ObjectPoolManager.Instance.GetEnemy();
+        GameObject meteor = ObjectPoolManager.Instance.GetMeteor();
         meteor.transform.position = randomPos;
         meteor.transform.rotation = Quaternion.identity;
         
+    }
+
+    private void MinusTime()
+    {
+        _spawnTime -= 0.1f;
+        Debug.Log("스폰단축"+_spawnTime);
     }
 }

@@ -8,15 +8,19 @@ public class ObjectPoolManager : MonoBehaviour
 
     //사용할 프리팹
     [SerializeField] private GameObject[] _enemy;
+    [SerializeField] private GameObject[] _meteor;
     [SerializeField] private GameObject[] _bullet;
+    [SerializeField] private GameObject[] _enemyBullet;
     [SerializeField] private GameObject[] _item;
 
 
     [SerializeField] private int _amount;
 
     //활용할 프리팹들 넣을 큐
-    private Queue<GameObject> _bulletPool = new Queue<GameObject>();
     private Queue<GameObject> _enemyPool = new Queue<GameObject>();
+    private Queue<GameObject> _meteorPool = new Queue<GameObject>();
+    private Queue<GameObject> _bulletPool = new Queue<GameObject>();
+    private Queue<GameObject> _enemyBulletPool = new Queue<GameObject>();
     private Queue<GameObject> _itemPool = new Queue<GameObject>();
 
     private void Awake()
@@ -33,8 +37,10 @@ public class ObjectPoolManager : MonoBehaviour
         }
 
         //프리팹들 수납공간
-        Init(_bullet, _bulletPool);
         Init(_enemy, _enemyPool);
+        Init(_meteor, _meteorPool);
+        Init(_bullet, _bulletPool);
+        Init(_enemyBullet, _enemyBulletPool);
         Init(_item, _itemPool);
     }
 
@@ -67,6 +73,18 @@ public class ObjectPoolManager : MonoBehaviour
         return newbullet;
     }
 
+    public GameObject GetEnemyBullet(bool isSetActive = true)
+    {
+        if (_enemyBulletPool.Count > 0)
+        {
+            GameObject enemyBullet = _enemyBulletPool.Dequeue();
+            enemyBullet.SetActive(isSetActive);
+            return enemyBullet;
+        }
+        GameObject newEnemyBullet = Instantiate(_enemyBullet[0]);
+        return newEnemyBullet;
+    }
+
     public GameObject GetEnemy()
     {
         if (_enemyPool.Count > 0)
@@ -91,6 +109,18 @@ public class ObjectPoolManager : MonoBehaviour
         return newitem;
     }
 
+    public GameObject GetMeteor()
+    {
+        if (_meteorPool.Count > 0)
+        {
+            GameObject meteor = _meteorPool.Dequeue();
+            meteor.SetActive(true);
+            return meteor;
+        }
+        GameObject newmeteor = Instantiate(_meteor[0]);
+        return newmeteor;
+    }
+
     //반환하기 함수
     public void ReturnToPool(GameObject obj)
     {
@@ -108,6 +138,14 @@ public class ObjectPoolManager : MonoBehaviour
         if (obj.CompareTag("Item"))
         {
             _itemPool.Enqueue(obj);
+        }
+        if (obj.CompareTag("Meteor"))
+        {
+            _meteorPool.Enqueue(obj);
+        }
+        if (obj.CompareTag("EnemyBullet"))
+        {
+            _enemyBulletPool.Enqueue(obj);
         }
     }
 }

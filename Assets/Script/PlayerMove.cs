@@ -3,6 +3,7 @@ using UnityEngine.InputSystem;
 
 public class PlayerMove : MonoBehaviour
 {
+    public static PlayerMove instance { get; private set; }
     private float _moveSpeed = 5f;
     private Vector2 _moveInput;
     private Rigidbody2D _rigid;
@@ -10,6 +11,7 @@ public class PlayerMove : MonoBehaviour
 
     private void Awake()
     {
+        instance = this;
         _rigid = GetComponent<Rigidbody2D>();
     }
     public void OnMove(InputAction.CallbackContext ctx)

@@ -8,6 +8,8 @@ TagManager:
   - Enemy
   - Bullet
   - Item
+  - Meteor
+  - EnemyBullet
   layers:
   - Default
   - TransparentFX
